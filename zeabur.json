@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.zeabur.app/template.json",
+  "name": "Tiandao AI Proxy",
+  "description": "天道 AI OpenAI 兼容代理服务器",
+  "icon": "https://raw.githubusercontent.com/openai/openai-python/main/logo.png",
+  "tags": ["ai", "openai", "proxy", "api"],
+  "readme": "将天道 AI 服务转换为 OpenAI 兼容 API",
+  "services": [
+    {
+      "name": "tiandao-proxy",
+      "template": "DOCKERFILE",
+      "ports": [8000],
+      "env": {
+        "TIANDAO_ACCOUNT": {
+          "description": "天道账号（邮箱或手机号）",
+          "required": true
+        },
+        "TIANDAO_PASSWORD": {
+          "description": "天道密码",
+          "required": true
+        },
+        "API_KEYS": {
+          "description": "API 密钥（多个用逗号分隔，留空不验证）",
+          "default": ""
+        },
+        "SESSION_PREFIX": {
+          "description": "会话名称前缀",
+          "default": "zeabur"
+        },
+        "MAX_SESSIONS": {
+          "description": "最大并发会话数",
+          "default": "10"
+        },
+        "LOG_LEVEL": {
+          "description": "日志级别",
+          "default": "INFO"
+        }
+      }
+    }
+  ]
+}
